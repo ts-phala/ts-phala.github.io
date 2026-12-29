@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phala</title>
+<meta name="description" content="Phala, an aspiring computer scientist in Botswana interested in cloud security and distributed systems.">
+<meta property="og:title" content="Phala">
+<meta property="og:description" content="Aspiring computer scientist, chicken farmer and community contributor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ts-phala.github.io/unchained-angel.github.io/">
+<meta property="og:image" content="https://ts-phala.github.io/unchained-angel.github.io/assets/images/Profile_Picture.JPG">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐔</text></svg>">
+<script>
+  // Apply a saved theme before the page is drawn, to avoid a colour flash
+  try {
+    const t = localStorage.getItem("theme-preference");
+    if (t === "light" || t === "dark") {
+      document.documentElement.setAttribute("data-theme", t);
+    }
+  } catch (e) {}
+</script>
 <style>
   :root {
     color-scheme: light dark;
@@ -170,7 +186,7 @@
       <h1>Hi! I'm Phala</h1>
 
       <p>
-        I'm an aspiring computer scientist based in Serowe, Botswana. I also work as a property maintenance worker and chicken farmer, and I respect how these jobs have taught me the value of practical problem-solving and resilience. They have also enabled me to afford an internet connection and to explore the extent of human ingenuity in books, communities, and—importantly—artificial intelligence.
+        I'm an aspiring computer scientist based in Serowe, Botswana. I also work as a property maintenance worker and chicken farmer, and I respect how these jobs have taught me the value of practical problem-solving and resilience. They have also enabled me to afford an internet connection and to explore the extent of human ingenuity in books, communities, and, importantly, artificial intelligence.
       </p>
 
       <p>
@@ -178,14 +194,15 @@
       </p>
 
       <p class="interests">
-        My technical interests lie in cloud infrastructure, cloud security, and distributed systems. The interest comes from my job in farming—it's strangely the same sort of work in principle.
+        My technical interests lie in cloud infrastructure, cloud security, and distributed systems. They come from my job in farming, which is strangely similar work. I continuously monitor chickens as one would monitor servers, and I maintain vaccination schedules to protect the flock from disease outbreaks, much as patching protects servers from threat actors.
       </p>
 
       <nav aria-label="Primary">
         <a href="#projects">Projects</a>,
         <a href="#technical-projects">Technical projects</a>,
         <a href="#community">Community engagement</a>,
-        <a href="#other">Other work</a>
+        <a href="#other">Other work</a>,
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -204,6 +221,9 @@
       <li>
         <strong>AI Unplugged</strong>:
         In my rural community, most kids do not have the opportunity to use computers. I recently developed AI Unplugged, drawing on my computer repair skills and internet connection to showcase the underlying technology behind AI and its development.
+        <p>
+          In one class, a group of standard sevens (aged around 12) used very early AI chess models, image diffusion models and tools like Pythia to understand AI development. We all practised our image creation skills in Paint on Windows XP and manipulated the images through traditional means (like GIMP), but also through image diffusion models.
+        </p>
       </li>
     </ul>
 
@@ -236,7 +256,7 @@
   </main>
 
   <footer>
-    <h2>Get in touch</h2>
+    <h2 id="contact">Get in touch</h2>
     <ul class="contact">
       <li><a href="mailto:phalathulaganyo@gmail.com">Mail</a></li>
       <li><a href="https://github.com/ts-phala">GitHub</a></li>
@@ -255,6 +275,23 @@
         return media.matches ? "dark" : "light";
       }
 
+      // Returns null if nothing is saved or storage is blocked
+      function getSaved() {
+        try {
+          const value = localStorage.getItem(STORAGE_KEY);
+          return value === "light" || value === "dark" ? value : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // If storage is blocked, the choice just isn't remembered
+      function save(theme) {
+        try {
+          localStorage.setItem(STORAGE_KEY, theme);
+        } catch (e) {}
+      }
+
       function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
         const isDark = theme === "dark";
@@ -266,18 +303,17 @@
         );
       }
 
-      const saved = localStorage.getItem(STORAGE_KEY);
-      applyTheme(saved === "light" || saved === "dark" ? saved : getSystemTheme());
+      applyTheme(getSaved() || getSystemTheme());
 
       button.addEventListener("click", function () {
         const current = document.documentElement.getAttribute("data-theme");
         const next = current === "dark" ? "light" : "dark";
-        localStorage.setItem(STORAGE_KEY, next);
         applyTheme(next);
+        save(next);
       });
 
       media.addEventListener("change", function () {
-        if (!localStorage.getItem(STORAGE_KEY)) {
+        if (!getSaved()) {
           applyTheme(getSystemTheme());
         }
       });
